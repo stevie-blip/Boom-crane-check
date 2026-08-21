@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boom Crane Check</title>
+<style>
+body{font-family:Arial;margin:0;background:#eee}
+header{background:#111;color:white;text-align:center;padding:18px;font-size:24px;font-weight:bold}
+main{padding:12px;max-width:700px;margin:auto}
+.card{background:white;padding:15px;margin-bottom:12px;border-radius:12px}
+input,textarea{width:100%;padding:12px;margin:5px 0 12px;font-size:18px;box-sizing:border-box}
+.check{display:block;padding:14px 4px;border-bottom:1px solid #ddd;font-size:18px}
+.check input{width:25px;height:25px}
+button{width:100%;padding:16px;margin-top:8px;font-size:18px;font-weight:bold;border:0;border-radius:10px}
+.safe{background:#d9f7df;color:#126020;padding:18px;text-align:center;font-size:20px;font-weight:bold}
+.stop{background:#ffdede;color:#900;padding:18px;text-align:center;font-size:18px;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+BOOM CRANE<br>
+<span style="font-size:16px">PRE-START CHECK</span>
+</header>
+
+<main>
+
+<div class="card">
+<b>Date</b>
+<input type="date" id="date">
+
+<b>Crane ID</b>
+<input type="text" id="crane" placeholder="Crane number">
+
+<b>Operator</b>
+<input type="text" id="operator" placeholder="Operator name">
+</div>
+
+<div class="card" id="checks"></div>
+
+<div id="stop" class="stop">
+⚠️ DO NOT OPERATE<br>
+Complete all checks
+</div>
+
+<div id="safe" class="safe" style="display:none">
+✅ CRANE SAFE TO OPERATE
+</div>
+
+<div class="card">
+<b>Defects / Comments</b>
+<textarea id="comments" rows="4"></textarea>
+
+<b>Operator Signature</b>
+<input type="text" id="signature" placeholder="Type your name">
+
+<button onclick="saveInspection()">
+SAVE INSPECTION
+</button>
+</div>
+
+<div class="card">
+<b>Inspection History</b>
+<div id="history"></div>
+</div>
+
+</main>
+
+<script>
+
+const checks=[
+"No visible damage, cracks or loose parts",
+"No oil, hydraulic or coolant leaks",
+"Tires/tracks and outriggers OK",
+"Boom and structural components OK",
+"Hook, latch and wire rope/chain OK",
+"Engine oil, hydraulic oil and coolant OK",
+"Seat belt and operator area OK",
+"Horn, lights and beacon work",
+"Emergency stop works",
+"Brakes and steering work",
+"Boom controls operate correctly",
+"Swing and winch operate correctly",
+"Load moment/overload and anti-two-block systems OK",
+"Ground, outriggers and crane level OK",
+"Work area, overhead hazards and power lines checked"
+];
+
+let box=document.getElementById("checks");
+
+checks.forEach(function(item,i){
+box.innerHTML +=
+'<label class="check">'+
+'<input type="checkbox" onchange="updateStatus()"> '+
+(i+1)+'. '+item+
+'</label>';
+});
+
+document.getElementById("date").value=
+new Date().toISOString().substring(0,10);
+
+function updateStatus(){
+
+let all=[...document.querySelectorAll("#checks input")]
+.every(x=>x.checked);
+
+document.getElementById("safe").style.display=
+all?"block":"none";
+
+document.getElementById("stop").style.display=
+all?"none":"block";
+}
+
+function saveInspection(){
+
+let all=[...document.querySelectorAll("#checks input")]
+.every(x=>x.checked);
+
+if(!all){
+alert("DO NOT OPERATE — complete every check.");
+return;
+}
+
+let record={
+date:document.getElementById("date").value,
+crane:document.getElementById("crane").value,
+operator:document.getElementById("operator").value,
+comments:document.getElementById("comments").value,
+signature:document.getElementById("signature").value
+};
+
+let history=
+JSON.parse(localStorage.getItem("craneHistory")||"[]");
+
+history.unshift(record);
+
+localStorage.setItem(
+"craneHistory",
+JSON.stringify(history.slice(0,50))
+);
+
+showHistory();
+
+alert("Inspection saved.");
+}
+
+function showHistory(){
+
+let history=
+JSON.parse(localStorage.getItem("craneHistory")||"[]");
+
+document.getElementById("history").innerHTML=
+history.map(x=>
+"<p><b>"+x.date+"</b> — "+
+x.crane+" — "+x.operator+"</p>"
+).join("");
+}
+
+showHistory();
+
+</script>
+
+</body>
+</html>
+Perfect 👍 You're in the right place.
+Step 6 — Paste this into the big box
+Copy everything below, starting with <!DOCTYPE html> and ending with </html>, and paste it into GitHub's big box:
+HTML
+Step 7
+After you've pasted it, don't change anything else.
+Scroll down and tap the green “Commit changes…” button.
+Tell me when you've done that, and I'll give you the next step.
